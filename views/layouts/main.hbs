@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">💪 <span>{{cfg.gym_name}}</span></a>
+      <button class="nav-toggle" id="navToggle">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Join Now</a>
+    </div>
+  </nav>
+
+  <main>{{{body}}}</main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo">💪 {{cfg.gym_name}}</div>
+        <p>{{cfg.tagline}}. Join thousands of members who have transformed their lives with us.</p>
+        <div class="footer-socials">
+          <a href="{{cfg.facebook}}">📘</a>
+          <a href="{{cfg.instagram}}">📸</a>
+          <a href="{{cfg.twitter}}">🐦</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#contact">Join Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📍 {{cfg.address}}</p>
+        <p>📞 {{cfg.phone}}</p>
+        <p>📧 {{cfg.email}}</p>
+        <p>🕐 {{cfg.hours}}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 {{cfg.gym_name}}. Built by <a href="https://wizjayweb.is-a.dev" target="_blank">wizjayweb</a></p>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

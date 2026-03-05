@@ -1,0 +1,39 @@
+<div class="page-header">
+  <h1>🎯 Leads</h1>
+  <p>Manage all gym membership enquiries</p>
+</div>
+<div class="admin-card">
+  {{#if leads}}
+  <table class="admin-table">
+    <thead><tr><th>Name</th><th>Contact</th><th>Program</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {{#each leads}}
+      <tr>
+        <td><strong>{{this.name}}</strong><br><small>{{this.created_at}}</small></td>
+        <td><small>{{this.email}}</small><br><small>{{this.phone}}</small></td>
+        <td><span class="badge">{{this.program}}</span></td>
+        <td><small>{{this.message}}</small></td>
+        <td>
+          <form action="/admin/leads/{{this.id}}/status" method="POST">
+            <select name="status" onchange="this.form.submit()" style="padding:4px 8px;border-radius:6px;border:1px solid #444;background:#0d0d1a;color:white;font-size:0.8rem">
+              <option value="new" {{#if (eq this.status 'new')}}selected{{/if}}>🔥 New</option>
+              <option value="contacted" {{#if (eq this.status 'contacted')}}selected{{/if}}>📞 Contacted</option>
+              <option value="converted" {{#if (eq this.status 'converted')}}selected{{/if}}>💪 Converted</option>
+              <option value="lost" {{#if (eq this.status 'lost')}}selected{{/if}}>❌ Lost</option>
+            </select>
+          </form>
+        </td>
+        <td>
+          <a href="mailto:{{this.email}}" class="btn-sm">📧</a>
+          <form action="/admin/leads/{{this.id}}/delete" method="POST" style="display:inline;margin:0" onsubmit="return confirm('Delete?')">
+            <button type="submit" class="btn-sm btn-danger">🗑️</button>
+          </form>
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  <div class="empty-state">🎯 No leads yet. Share your site to get enquiries!</div>
+  {{/if}}
+</div>
