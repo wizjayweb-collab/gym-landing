@@ -49,5 +49,5 @@ initDB().then(() => {
 // Keep alive
 setInterval(() => {
   const https = require('https');
-  https.get('https://gymforge.onrender.com', () => {}).on('error', () => {});
+  https.get('https://gym-landing.onrender.com', () => {}).on('error', () => {});
 }, 14 * 60 * 1000);
